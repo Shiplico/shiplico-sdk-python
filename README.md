@@ -78,3 +78,13 @@ for parcel in shiplico.parcels.list(status="labelled", labelled_after="2027-01-0
 ```
 
 When `parcel.simulated` is `True`, the label is a specimen: do not send its number to the buyer.
+
+## Lists
+
+A `for` goes through all the pages and asks for them one by one. To read one page only, use its items:
+
+```python
+page = shiplico.orders.list(status="blocked", page=2, items_per_page=100)
+
+print(page.total_items, page.items)
+```
