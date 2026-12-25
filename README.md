@@ -69,3 +69,12 @@ order = shiplico.orders.retrieve("1001")
 ```
 
 An order that is in a batch, has a label or is excluded cannot change: `send()` raises a `ConflictError`.
+
+## Parcels
+
+```python
+for parcel in shiplico.parcels.list(status="labelled", labelled_after="2027-01-01"):
+    print(parcel.order, parcel.tracking_number)
+```
+
+When `parcel.simulated` is `True`, the label is a specimen: do not send its number to the buyer.
