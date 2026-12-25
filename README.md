@@ -151,3 +151,7 @@ shiplico = Shiplico(
 ## Types
 
 The library has type annotations, and mypy checks them. The fields that you send keep the names of the API, such as `deliveryMode`. The objects that you read have Python names, such as `tracking_number`.
+
+## Documentation
+
+The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
