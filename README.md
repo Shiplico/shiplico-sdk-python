@@ -147,3 +147,7 @@ shiplico = Shiplico(
 - `locale` is the language of the problems: `en` or `fr`.
 - `max_retries` is the number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2. The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
 - `http_client` is your own [httpx](https://www.python-httpx.org/) client. The default waits for 30 seconds at most.
+
+## Types
+
+The library has type annotations, and mypy checks them. The fields that you send keep the names of the API, such as `deliveryMode`. The objects that you read have Python names, such as `tracking_number`.
