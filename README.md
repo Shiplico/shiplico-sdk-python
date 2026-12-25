@@ -88,3 +88,32 @@ page = shiplico.orders.list(status="blocked", page=2, items_per_page=100)
 
 print(page.total_items, page.items)
 ```
+
+## Webhooks
+
+Add an address under **Webhooks** in Shiplico, or with the API. The secret is given only once:
+
+```python
+endpoint = shiplico.webhook_endpoints.create(url="https://www.my-shop.com/shiplico", events=["label.created"])
+save(endpoint.secret)
+```
+
+On the page that receives the messages, check the signature before you trust the content. Give the body exactly as you received it. With Flask:
+
+```python
+from shiplico import SignatureVerificationError, construct_event
+
+
+@app.post("/shiplico")
+def receive():
+    try:
+        event = construct_event(request.get_data(), request.headers, secret)
+    except SignatureVerificationError:
+        return "", 401
+
+    if event.type == "label.created":
+        print(event.data["trackingNumber"])
+    return "", 204
+```
+
+The same message can arrive twice. Its `event.id` stays the same, so save it and ignore the second one.
