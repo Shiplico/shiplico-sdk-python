@@ -22,7 +22,7 @@ dynamic = ["version"]
 
 [project.urls]
 Repository = "https://github.com/Shiplico/shiplico-python"
-Changelog = "https://github.com/Shiplico/shiplico-python/blob/main/CHANGELOG.md"
+Changelog = "https://github.com/Shiplico/shiplico-python/releases"
 
 [dependency-groups]
 dev = ["mypy>=1.11", "pytest>=8", "ruff>=0.6"]
