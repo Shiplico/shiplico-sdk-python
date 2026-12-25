@@ -22,7 +22,7 @@ pip install git+https://github.com/Shiplico/shiplico-python@v0.1.0
 
 ## Usage
 
-Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+Create a key under **API keys** in Shiplico.
 
 ```python
 import os
@@ -31,7 +31,6 @@ from shiplico import Shiplico
 
 shiplico = Shiplico(
     api_key=os.environ["SHIPLICO_KEY"],  # This is the default and can be left out.
-    base_url=os.environ["SHIPLICO_API"],  # This one too.
 )
 
 order = shiplico.orders.send(
@@ -168,7 +167,7 @@ ruff check .
 ruff format .
 ```
 
-To run the examples, put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
+To run the examples, put your key in `SHIPLICO_KEY`.
 
 ## License
 
