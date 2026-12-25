@@ -14,10 +14,8 @@ The API cannot create a label: a person confirms each batch in Shiplico.
 
 ## Installation
 
-The library is not on PyPI yet, so install it from GitHub:
-
 ```bash
-pip install git+https://github.com/Shiplico/shiplico-sdk-python@v0.1.0
+pip install shiplico
 ```
 
 ## Usage
