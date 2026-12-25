@@ -1,4 +1,4 @@
-# Shiplico Python library
+# Shiplico Python SDK
 
 [![CI](https://github.com/Shiplico/shiplico-sdk-python/actions/workflows/ci.yml/badge.svg)](https://github.com/Shiplico/shiplico-sdk-python/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/Shiplico/shiplico-sdk-python)](LICENSE)
