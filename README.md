@@ -133,3 +133,17 @@ Every error extends `ShiplicoError`.
 | `APIError` | Another error of the API. It is also the parent of the errors above |
 | `APIConnectionError` | The API did not answer |
 | `SignatureVerificationError` | A webhook does not come from Shiplico, or it is too old |
+
+## Configuration
+
+```python
+shiplico = Shiplico(
+    locale="fr",
+    max_retries=3,
+    http_client=httpx.Client(timeout=10, proxy="http://localhost:8080"),
+)
+```
+
+- `locale` is the language of the problems: `en` or `fr`.
+- `max_retries` is the number of new attempts after a network failure, an error of the server or a 429 answer that asks for 10 seconds at most. The default is 2. The creation of a webhook address is not sent again after a failure, because it could make a duplicate.
+- `http_client` is your own [httpx](https://www.python-httpx.org/) client. The default waits for 30 seconds at most.
