@@ -155,3 +155,17 @@ The library has type annotations, and mypy checks them. The fields that you send
 ## Documentation
 
 The documentation of Shiplico describes each field of the API and each event of the webhooks, on the pages **API** and **Webhooks**.
+
+## Development
+
+```bash
+python -m venv .venv
+. .venv/bin/activate
+pip install --editable . mypy pytest ruff
+pytest
+mypy
+ruff check .
+ruff format .
+```
+
+To run the examples, put your key in `SHIPLICO_KEY` and the address of the API in `SHIPLICO_API`.
