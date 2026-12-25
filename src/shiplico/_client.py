@@ -11,7 +11,7 @@ from .resources.orders import Orders
 from .resources.parcels import Parcels
 from .resources.webhook_endpoints import WebhookEndpoints
 
-API_URL = "https://api.shiplico.example"
+API_URL = "https://api.shiplico.com"
 
 
 class Shiplico:
