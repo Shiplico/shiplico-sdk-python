@@ -35,7 +35,7 @@ class APIClient:
         self._headers = {
             "Accept": "application/ld+json",
             "Authorization": f"Bearer {api_key}",
-            "User-Agent": f"shiplico-python/{__version__}",
+            "User-Agent": f"shiplico-sdk-python/{__version__}",
         }
         if locale:
             self._headers["Accept-Language"] = locale

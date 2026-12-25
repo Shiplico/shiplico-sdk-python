@@ -19,7 +19,7 @@ def test_it_sends_an_order(client: MakeClient, requests: list[httpx.Request]) ->
     assert request.headers["Authorization"] == "Bearer shiplico_test"
     assert request.headers["Content-Type"] == "application/ld+json"
     assert request.headers["Accept-Language"] == "fr"
-    assert request.headers["User-Agent"].startswith("shiplico-python/")
+    assert request.headers["User-Agent"].startswith("shiplico-sdk-python/")
     assert json.loads(request.content) == {"reference": "CMD-1001", "recipient": {"city": "Orléans"}}
 
     assert order.status == "blocked"
