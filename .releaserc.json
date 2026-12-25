@@ -15,7 +15,8 @@
     [
       "@semantic-release/exec",
       {
-        "prepareCmd": "sed -i 's/\".*\"/\"${nextRelease.version}\"/' src/shiplico/_version.py"
+        "prepareCmd": "sed -i 's/\".*\"/\"${nextRelease.version}\"/' src/shiplico/_version.py",
+        "successCmd": "echo \"version=${nextRelease.version}\" >> \"$GITHUB_OUTPUT\""
       }
     ],
     [
