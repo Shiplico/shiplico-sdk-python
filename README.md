@@ -19,3 +19,43 @@ The library is not on PyPI yet, so install it from GitHub:
 ```bash
 pip install git+https://github.com/Shiplico/shiplico-python@v0.1.0
 ```
+
+## Usage
+
+Create a key under **API keys** in Shiplico. The address of the API is the one of Shiplico, with `api.` in front of its name.
+
+```python
+import os
+
+from shiplico import Shiplico
+
+shiplico = Shiplico(
+    api_key=os.environ["SHIPLICO_KEY"],  # This is the default and can be left out.
+    base_url=os.environ["SHIPLICO_API"],  # This one too.
+)
+
+order = shiplico.orders.send(
+    "1001",
+    {
+        "reference": "CMD-1001",
+        "deliveryMode": "Express",
+        "weight": "1.6",
+        "weightUnit": "kg",
+        "recipient": {
+            "name": "Alix Exemple",
+            "line1": "1 rue des Essais",
+            "postalCode": "76600",
+            "city": "Le Havre",
+            "country": "FR",
+            "email": "client@example.com",
+        },
+    },
+)
+
+for problem in order.problems:
+    print(f"{problem.field}: {problem.action}")
+```
+
+Keep the key on your server. It opens the whole shop, so it must never be in a web page or in a mobile application.
+
+The [examples](examples) folder has complete files.
