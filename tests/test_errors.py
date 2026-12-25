@@ -90,6 +90,5 @@ def test_the_key_can_come_from_the_environment(monkeypatch: pytest.MonkeyPatch) 
         Shiplico()
 
     monkeypatch.setenv("SHIPLICO_KEY", "shiplico_test")
-    monkeypatch.setenv("SHIPLICO_API", "https://api.example.com")
     with Shiplico() as client:
         assert client.orders

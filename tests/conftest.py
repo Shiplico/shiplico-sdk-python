@@ -60,6 +60,7 @@ def client(requests: list[httpx.Request], delays: list[float]) -> MakeClient:
             return next_answer
 
         http_client = httpx.Client(transport=httpx.MockTransport(answer))
-        return Shiplico("shiplico_test", "https://api.example.com/", http_client=http_client, **options)
+        base_url = "https://api.example.com/"
+        return Shiplico("shiplico_test", http_client=http_client, base_url=base_url, **options)
 
     return make
