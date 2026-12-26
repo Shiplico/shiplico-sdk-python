@@ -12,7 +12,7 @@ from .resources.parcels import Parcels
 from .resources.pickup_points import PickupPoints
 from .resources.webhook_endpoints import WebhookEndpoints
 
-API_URL = "https://api.shiplico.com"
+API_URL = "https://api.shiplico.example"
 
 
 class Shiplico:
