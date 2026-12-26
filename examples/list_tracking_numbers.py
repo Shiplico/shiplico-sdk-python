@@ -8,4 +8,4 @@ shiplico = Shiplico()
 last_week = date.today() - timedelta(days=7)
 
 for parcel in shiplico.parcels.list(status="labelled", labelled_after=last_week.isoformat()):
-    print(parcel.order, parcel.carrier, parcel.tracking_number, "(specimen)" if parcel.simulated else "")
+    print(parcel.order, parcel.carrier_name, parcel.tracking_number, "(specimen)" if parcel.simulated else "")
