@@ -17,13 +17,14 @@ from ._errors import (
 from ._page import Page
 from ._version import __version__
 from ._webhooks import WebhookEvent, construct_event
-from .resources.orders import Order, OrderParams, Problem, RecipientParams
+from .resources.orders import ArticleParams, Order, OrderParams, Problem, RecipientParams
 from .resources.parcels import Parcel
 from .resources.webhook_endpoints import WebhookEndpoint
 
 __all__ = [
     "APIConnectionError",
     "APIError",
+    "ArticleParams",
     "AuthenticationError",
     "ConflictError",
     "InvalidRequestError",

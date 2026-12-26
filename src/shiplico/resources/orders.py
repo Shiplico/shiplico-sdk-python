@@ -22,6 +22,24 @@ class RecipientParams(TypedDict, total=False):
     email: str | None
 
 
+class _RequiredArticleParams(TypedDict):
+    name: str
+
+
+class ArticleParams(_RequiredArticleParams, total=False):
+    """An article of a parcel that needs a customs declaration.
+
+    The price is in cents, without the taxes. The weight is the one of one unit, in grams.
+    """
+
+    quantity: int
+    unitPrice: int
+    reference: str | None
+    weight: int | None
+    hsCode: str | None
+    origin: str | None
+
+
 class _RequiredOrderParams(TypedDict):
     reference: str
 
@@ -37,6 +55,9 @@ class OrderParams(_RequiredOrderParams, total=False):
     trackingNumber: str | None
     placedAt: str | None
     recipient: RecipientParams
+    articles: list[ArticleParams]
+    currency: str | None
+    shippingPrice: int | None
 
 
 @dataclass(frozen=True)
