@@ -5,13 +5,22 @@ from datetime import datetime, timezone
 
 import httpx
 
+from shiplico import OrderParams
+
 from .conftest import ORDER, MakeClient
 
 
 def test_it_sends_an_order(client: MakeClient, requests: list[httpx.Request]) -> None:
     shiplico = client(httpx.Response(201, json=ORDER), locale="fr")
 
-    order = shiplico.orders.send("order 1001", {"reference": "CMD-1001", "recipient": {"city": "Orléans"}})
+    params: OrderParams = {
+        "reference": "CMD-1001",
+        "recipient": {"city": "Orléans"},
+        "articles": [{"name": "Soap", "quantity": 2, "unitPrice": 650}],
+        "currency": "EUR",
+        "shippingPrice": 1290,
+    }
+    order = shiplico.orders.send("order 1001", params)
 
     request = requests[0]
     assert request.method == "PUT"
@@ -20,7 +29,7 @@ def test_it_sends_an_order(client: MakeClient, requests: list[httpx.Request]) ->
     assert request.headers["Content-Type"] == "application/ld+json"
     assert request.headers["Accept-Language"] == "fr"
     assert request.headers["User-Agent"].startswith("shiplico-sdk-python/")
-    assert json.loads(request.content) == {"reference": "CMD-1001", "recipient": {"city": "Orléans"}}
+    assert json.loads(request.content) == params
 
     assert order.status == "blocked"
     assert order.parcels == ["K7M2PQ9XWA"]
