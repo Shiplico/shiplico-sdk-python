@@ -9,6 +9,7 @@ from ._api_client import APIClient
 from ._errors import ShiplicoError
 from .resources.orders import Orders
 from .resources.parcels import Parcels
+from .resources.pickup_points import PickupPoints
 from .resources.webhook_endpoints import WebhookEndpoints
 
 API_URL = "https://api.shiplico.com"
@@ -41,6 +42,7 @@ class Shiplico:
         api = APIClient(api_key, base_url, locale, max_retries, self._http)
         self.orders = Orders(api)
         self.parcels = Parcels(api)
+        self.pickup_points = PickupPoints(api)
         self.webhook_endpoints = WebhookEndpoints(api)
 
     def close(self) -> None:

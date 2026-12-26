@@ -19,6 +19,7 @@ from ._version import __version__
 from ._webhooks import WebhookEvent, construct_event
 from .resources.orders import ArticleParams, Order, OrderParams, Problem, RecipientParams
 from .resources.parcels import Parcel
+from .resources.pickup_points import PickupPoint
 from .resources.webhook_endpoints import WebhookEndpoint
 
 __all__ = [
@@ -34,6 +35,7 @@ __all__ = [
     "Page",
     "Parcel",
     "PermissionDeniedError",
+    "PickupPoint",
     "Problem",
     "RateLimitError",
     "RecipientParams",
