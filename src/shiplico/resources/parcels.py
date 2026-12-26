@@ -19,6 +19,8 @@ class Parcel:
     status: str
     """draft, requested, labelled, refused, uncertain or cancelled."""
     carrier: str
+    carrier_name: str
+    """The name to show to the buyer."""
     service: str
     weight: int
     """In grams."""
@@ -69,6 +71,7 @@ def _parcel(data: dict[str, Any]) -> Parcel:
         order=identifier(data["order"]),
         status=data["status"],
         carrier=data["carrier"],
+        carrier_name=data["carrierName"],
         service=data["service"],
         weight=data["weight"],
         tracking_number=data.get("trackingNumber"),
