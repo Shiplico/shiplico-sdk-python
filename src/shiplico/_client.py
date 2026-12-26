@@ -7,6 +7,7 @@ import httpx
 
 from ._api_client import APIClient
 from ._errors import ShiplicoError
+from .resources.delivery_modes import DeliveryModes
 from .resources.orders import Orders
 from .resources.parcels import Parcels
 from .resources.pickup_points import PickupPoints
@@ -40,6 +41,7 @@ class Shiplico:
 
         self._http = http_client or httpx.Client(timeout=30)
         api = APIClient(api_key, base_url, locale, max_retries, self._http)
+        self.delivery_modes = DeliveryModes(api)
         self.orders = Orders(api)
         self.parcels = Parcels(api)
         self.pickup_points = PickupPoints(api)

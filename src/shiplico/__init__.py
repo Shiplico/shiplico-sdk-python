@@ -17,6 +17,7 @@ from ._errors import (
 from ._page import Page
 from ._version import __version__
 from ._webhooks import WebhookEvent, construct_event
+from .resources.delivery_modes import DeliveryMode, DeliveryPrice
 from .resources.orders import ArticleParams, Order, OrderParams, Problem, RecipientParams
 from .resources.parcels import Parcel
 from .resources.pickup_points import PickupPoint
@@ -28,6 +29,8 @@ __all__ = [
     "ArticleParams",
     "AuthenticationError",
     "ConflictError",
+    "DeliveryMode",
+    "DeliveryPrice",
     "InvalidRequestError",
     "NotFoundError",
     "Order",
