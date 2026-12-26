@@ -11,6 +11,7 @@ PARCEL = {
     "order": "/orders/order%201001",
     "status": "labelled",
     "carrier": "ups",
+    "carrierName": "UPS",
     "service": "ups_standard",
     "weight": 1600,
     "trackingNumber": "1Z999AA10123456784",
@@ -25,6 +26,7 @@ def test_it_retrieves_a_parcel(client: MakeClient, requests: list[httpx.Request]
 
     assert str(requests[0].url) == "https://api.example.com/parcels/K7M2PQ9XWA"
     assert parcel.order == "order 1001"
+    assert parcel.carrier_name == "UPS"
     assert parcel.tracking_number == "1Z999AA10123456784"
     assert parcel.tracking_page is None
     assert parcel.simulated
