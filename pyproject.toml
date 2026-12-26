@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Shiplico" }]
-keywords = ["shiplico", "shipping", "labels", "parcels", "tracking", "e-commerce", "api"]
+keywords = ["shiplico", "shipping", "checkout", "carriers", "labels", "parcels", "tracking", "e-commerce", "api"]
 classifiers = [
     "Intended Audience :: Developers",
     "Operating System :: OS Independent",
