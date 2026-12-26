@@ -21,7 +21,8 @@ class WebhookEvent:
     id: str
     """Stays the same when Shiplico sends the message again."""
     type: str
-    """label.created, label.refused, label.cancelled, return.created, batch.completed or ping."""
+    """label.created, label.refused, label.cancelled, return.created, batch.completed,
+    delivery_modes.updated or ping."""
     timestamp: datetime
     data: dict[str, Any]
 
