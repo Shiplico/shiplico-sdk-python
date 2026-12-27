@@ -16,7 +16,6 @@ PARCEL = {
     "weight": 1600,
     "trackingNumber": "1Z999AA10123456784",
     "isReturn": False,
-    "simulated": True,
     "labelledAt": "2027-01-15T10:30:00+01:00",
 }
 
@@ -29,7 +28,6 @@ def test_it_retrieves_a_parcel(client: MakeClient, requests: list[httpx.Request]
     assert parcel.carrier_name == "UPS"
     assert parcel.tracking_number == "1Z999AA10123456784"
     assert parcel.tracking_page is None
-    assert parcel.simulated
     assert parcel.labelled_at and parcel.labelled_at.year == 2027
 
 

@@ -31,8 +31,6 @@ class Parcel:
     """The page of the shop for the buyer, when the shop has one."""
     is_return: bool
     """The buyer sends this parcel back to the shop."""
-    simulated: bool
-    """The label is a specimen: do not send its number to the buyer."""
     labelled_at: datetime | None
 
 
@@ -78,6 +76,5 @@ def _parcel(data: dict[str, Any]) -> Parcel:
         tracking_url=data.get("trackingUrl"),
         tracking_page=data.get("trackingPage"),
         is_return=data["isReturn"],
-        simulated=data["simulated"],
         labelled_at=date(data.get("labelledAt")),
     )

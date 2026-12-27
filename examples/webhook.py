@@ -15,7 +15,7 @@ class Handler(BaseHTTPRequestHandler):
             self.send_response(401)
         else:
             # The same message can arrive twice: save event.id and ignore the second one.
-            if event.type == "label.created" and not event.data["simulated"]:
+            if event.type == "label.created":
                 print(event.data["order"]["reference"], "leaves with", event.data["trackingNumber"])
             self.send_response(204)
         self.end_headers()
