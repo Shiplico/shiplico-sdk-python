@@ -64,7 +64,7 @@ class AuthenticationError(APIError):
 
 
 class PermissionDeniedError(APIError):
-    """The plan of the shop does not include the API."""
+    """The API refuses the access."""
 
 
 class NotFoundError(APIError):
